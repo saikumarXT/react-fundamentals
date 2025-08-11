@@ -1,35 +1,102 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import './App.css'
+import {PostComponents} from './post'
 
-import {PostComponent} from './post'
+
 function App() {
-  const [count, setCount] = useState(0)
+const[isflip,SetFlip]=useState(true);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+function Good( ){
+  SetFlip(isflip => !isflip);
 }
 
+  return<div>
+    { isflip && <HelloWorld/>}
+    <button onClick={Good}> stop </button>
+  </div>
+}
+
+
+ function HelloWorld(){
+  const[count ,setCount]  =useState(0)
+  const[count1,setCount1] =useState(0)
+
+  function ReRender(){
+    setCount1(count1 => count1 + 1);
+  }
+
+
+    useEffect(function(){
+      const timer= setInterval(()=>{
+        console.log('printing inside the setinterval of use effect')
+        setCount(count => count + 1);
+      },1000);
+      return ()=>{
+        clearInterval(timer);
+      }
+    },[count1])
+    return <div>
+      <p>{count}</p>
+      <button onClick={ReRender}>rerender</button>
+    </div>
+  }
+
 export default App
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//condtional rendering//
+/*
+import { useEffect, useState } from 'react'
+
+import './App.css'
+import {PostComponents} from './post'
+
+
+function App() {
+const[isflip,SetFlip]=useState(true);
+
+function Good( ){
+  SetFlip(isflip => !isflip);
+}
+
+  return<div>
+    { isflip && <HelloWorld/>}
+    <button onClick={Good}> stop </button>
+  </div>
+}
+
+
+ function HelloWorld(){
+  const[count ,setCount]=useState(0)
+
+    useEffect(function(){
+      setInterval(()=>{
+        console.log('printing inside the setinterval of use effect')
+        setCount(count => count + 1);
+      },1000)
+    },[])
+    return <div>
+      <p>{count}</p>
+    </div>
+  }
+
+export default App
+
+
+
+
+*/
